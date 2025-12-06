@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENIMARKET | India's #1 Fashion & Lifestyle Destination</title>
+
+    <!-- Fonts & Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- THEME & VARIABLES --- */
+        :root {
+            /* Palette */
+            --primary: #3B82F6;
+            /* Men's Blue */
+            --primary-women: #EC4899;
+            /* Women's Pink */
+            --secondary: #8B5CF6;
+            /* Purple */
+            --accent: #F472B6;
+            /* Coral */
+            --gold: #FFD700;
+            /* Celeb Gold */
+            --success: #10B981;
+
+            /* Backgrounds */
+            --bg-body: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-glass: rgba(255, 255, 255, 0.95);
+
+            /* Text */
+            --text-main: #111827;
+            --text-muted: #6B7280;
+
+            --nav-height: 80px;
+            --radius: 12px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode {
+            --bg-body: #0F172A;
+            --bg-card: #1E293B;
+            --bg-glass: rgba(30, 41, 59, 0.95);
+            --text-main: #F9FAFB;
+            --text-muted: #9CA3AF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-main);
+            padding-top: var(--nav-height);
+            transition: 0.3s;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* --- UTILS --- */
+        .glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Dynamic Gradient Button */
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--current-primary, var(--primary)), var(--secondary));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .badge {
+            background: var(--primary-women);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .badge-new {
+            background: #10B981;
+        }
+
+        /* --- HEADER & MEGA MENU --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--nav-height);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            height: 100%;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-item {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            color: var(--current-primary, var(--primary));
+        }
+
+        .nav-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mega-menu {
+            position: absolute;
+            top: var(--nav-height);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            width: 900px;
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            z-index: 1001;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .mega-col h4 {
+            color: var(--current-primary, var(--primary));
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .mega-col a {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: 0.2s;
+        }
+
+        .mega-col a:hover {
+            color: var(--text-main);
+            padding-left: 5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .action-icon {
+            font-size: 1.2rem;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .action-icon:hover {
+            transform: scale(1.1);
+            color: var(--current-primary, var(--primary));
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 550px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 40px;
+            padding-bottom: 4rem;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        /* Filters */
+        .filter-group {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .filter-head {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .checkbox:hover {
+            color: var(--current-primary, var(--primary));
+        }
+
+        /* Products Config */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: 0.3s;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            background: #f0f0f0;
+            cursor: pointer;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        /* Badges */
+        .badge-pos {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-celeb {
+            background: rgba(255, 215, 0, 0.95);
+            color: black;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tag-offer {
+            background: var(--danger);
+            color: white;
+        }
+
+        .tag-try {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .card-info {
+            padding: 1rem;
+        }
+
+        .card-brand {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-main);
+            margin: 5px 0;
+            line-height: 1.4;
+            height: 2.8rem;
+            overflow: hidden;
+        }
+
+        .card-rating {
+            font-size: 0.75rem;
+            color: #FBBF24;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .curr-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .old-price {
+            font-size: 0.85rem;
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .btn-add-cart {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            transition: 0.2s;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--current-primary, var(--primary));
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* --- CART DRAWER --- */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: var(--bg-card);
+            z-index: 2001;
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            background: var(--bg-body);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- UI COMPONENTS --- */
+        .view-section {
+            display: none;
+            padding-bottom: 5rem;
+        }
+
+        .view-section.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.2rem;
+            z-index: 9999;
+        }
+
+        /* Form Elements - Minimal */
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--bg-body);
+            color: var(--text-main);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="glass">
+        <div class="container nav-content">
+            <a href="#" onclick="switchView('home')" class="logo">
+                <span style="color:var(--primary)">DENI</span><span style="color:var(--primary-women)">MARKET</span>
+            </a>
+
+            <nav class="nav-menu">
+                <!-- WOMEN MEGA MENU -->
+                <div class="nav-item">
+                    <span class="nav-link" style="color:var(--primary-women)">👗 Women</span>
+                    <div class="mega-menu">
+                        <div class="mega-col">
+                            <h4 style="color:var(--primary-women)">Indian Ethnic</h4>
+                            <a onclick="filterBy('cat','Ethnic Wear','Women')">Sarees & Lehengas</a>
+                            <a onclick="filterBy('cat','Ethnic Wear','Women')">Kurtis & Salwar Sets</a>
+                            <a onclick="filterBy('cat','Ethnic Wear','Women')">Dupattas & Shawls</a>
+                            <h4 style="color:var(--primary-women); margin-top:1rem;">Beauty</h4>
+                            <a onclick="filterBy('cat','Beauty','Women')">Makeup (Lakme/MAC)</a>
+                            <a onclick="filterBy('cat','Beauty','Women')">Skincare Essentials</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4 style="color:var(--primary-women)">Western Wear</h4>
+                            <a onclick="filterBy('cat','Fashion','Women')">Dresses & Jumpsuits</a>
+                            <a onclick="filterBy('cat','Fashion','Women')">Tops & Tees</a>
+                            <a onclick="filterBy('cat','Fashion','Women')">Jeans & Skirts</a>
+                            <a onclick="filterBy('cat','Lingerie','Women')">Lingerie & Sleepwear</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4 style="color:var(--primary-women)">Footwear & Bags</h4>
+                            <a onclick="filterBy('cat','Footwear','Women')">Heels & Flats</a>
+                            <a onclick="filterBy('cat','Footwear','Women')">Sneakers</a>
+                            <a onclick="filterBy('cat','Accessories','Women')">Handbags & Clutches</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4 style="color:var(--gold)">Celeb Collections</h4>
+                            <a onclick="filterBy('celeb','Deepika Padukone')">✨ Deepika's Ethnic</a>
+                            <a onclick="filterBy('celeb','Alia Bhatt')">🌸 Alia's Casuals</a>
+                            <a onclick="filterBy('celeb','Priyanka Chopra')">👠 PC's Power Look</a>
+                            <a onclick="filterBy('celeb','Katrina Kaif')">👑 Katrina's Royal</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEN MEGA MENU -->
+                <div class="nav-item">
+                    <span class="nav-link" style="color:var(--primary)">👔 Men</span>
+                    <div class="mega-menu">
+                        <div class="mega-col">
+                            <h4 style="color:var(--primary)">Western Wear</h4>
+                            <a onclick="filterBy('cat','Fashion','Men')">T-Shirts & Polos</a>
+                            <a onclick="filterBy('cat','Fashion','Men')">Casual Shirts</a>
+                            <a onclick="filterBy('cat','Fashion','Men')">Jeans & Chinos</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4 style="color:var(--primary)">Formals</h4>
+                            <a onclick="filterBy('cat','Formals','Men')">Suits & Blazers</a>
+                            <a onclick="filterBy('cat','Formals','Men')">Formal Shirts</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4 style="color:var(--primary)">Celeb Collections</h4>
+                            <a onclick="filterBy('celeb','Virat Kohli')">🏏 Virat x Wrogn</a>
+                            <a onclick="filterBy('celeb','Shah Rukh Khan')">👑 SRK Signature</a>
+                            <a onclick="filterBy('celeb','Ranveer Singh')">⚡ Ranveer's Bold</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item" onclick="filterBy('cat','Tech')">📱 Tech</div>
+                <div class="nav-item" onclick="filterBy('cat','Beauty')">💄 Beauty</div>
+
+                <div class="nav-item">
+                    ✨ Brands
+                    <div class="mega-menu">
+                        <div class="mega-col">
+                            <h4>Premium</h4>
+                            <a onclick="filterBy('brand','Zara')">Zara</a>
+                            <a onclick="filterBy('brand','H&M')">H&M</a>
+                            <a onclick="filterBy('brand','Mango')">Mango</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Indian Roots</h4>
+                            <a onclick="filterBy('brand','FabIndia')">FabIndia</a>
+                            <a onclick="filterBy('brand','Biba')">Biba</a>
+                            <a onclick="filterBy('brand','Manyavar')">Manyavar</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Gender Toggle -->
+                <button class="action-icon" onclick="setContext('Women')" title="Women's Mode"><i
+                        class="fa-solid fa-venus" style="color:var(--primary-women)"></i></button>
+                <button class="action-icon" onclick="setContext('Men')" title="Men's Mode"><i class="fa-solid fa-mars"
+                        style="color:var(--primary)"></i></button>
+
+                <button class="action-icon" onclick="document.body.classList.toggle('dark-mode')"><i
+                        class="fa-solid fa-moon"></i></button>
+                <button class="action-icon" id="cartBtn" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME -->
+    <div id="view-home" class="view-section active">
+        <!-- HERO (Dynamic) -->
+        <section class="hero" id="heroSec">
+            <!-- Injected via JS -->
+        </section>
+
+        <div class="container layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="filter-group">
+                    <div class="filter-head">CATEGORIES <i class="fa-solid fa-layer-group"></i></div>
+                    <div class="checkbox"><input type="checkbox" onchange="toggleFilter('cat','Fashion')"> Fashion</div>
+                    <div class="checkbox"><input type="checkbox" onchange="toggleFilter('cat','Ethnic Wear')"> Ethnic
+                        Wear</div>
+                    <div class="checkbox"><input type="checkbox" onchange="toggleFilter('cat','Beauty')"> Beauty & Care
+                    </div>
+                    <div class="checkbox"><input type="checkbox" onchange="toggleFilter('cat','Tech')"> Tech & Gadgets
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-head">CELEBRITY <i class="fa-solid fa-star"></i></div>
+                    <div class="checkbox"><input type="checkbox" onchange="toggleFilter('celeb','Deepika Padukone')">
+                        Deepika Padukone</div>
+                    <div class="checkbox"><input type="checkbox" onchange="toggleFilter('celeb','Alia Bhatt')"> Alia
+                        Bhatt</div>
+                    <div class="checkbox"><input type="checkbox" onchange="toggleFilter('celeb','Virat Kohli')"> Virat
+                        Kohli</div>
+                    <div class="checkbox"><input type="checkbox" onchange="toggleFilter('celeb','Shah Rukh Khan')"> Shah
+                        Rukh Khan</div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-head">PRICE RANGE</div>
+                    <input type="range" min="0" max="50000" step="500" style="width:100%"
+                        oninput="updatePrice(this.value)">
+                    <div style="font-size:0.9rem; margin-top:5px;">Under ₹<span id="priceVal">50000</span></div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-head">AVAILABILITY</div>
+                    <div class="checkbox"><input type="checkbox"> Try At Home</div>
+                    <div class="checkbox"><input type="checkbox"> Free Delivery</div>
+                    <div class="checkbox"><input type="checkbox"> Plus Size</div>
+                </div>
+            </aside>
+
+            <!-- GRID -->
+            <main>
+                <div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
+                    <h2 style="font-size:1.5rem; font-weight:700" id="pageTitle">Trending Now 🔥</h2>
+                    <div style="font-size:0.9rem; color:var(--text-muted)"><span id="currContext">All</span> • <span
+                            id="prodCount">0</span> items</div>
+                </div>
+                <div class="products-grid" id="grid"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- CART -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCart()"></div>
+    <div class="drawer" id="cartDrawer">
+        <div
+            style="padding:1.5rem; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center;">
+            <h3>My Bag 🛍️</h3>
+            <button onclick="toggleCart()"><i class="fa-solid fa-xmark" style="font-size:1.5rem;"></i></button>
+        </div>
+
+        <div
+            style="padding:10px 1.5rem; background: rgba(16, 185, 129, 0.1); color: var(--success); font-size: 0.85rem; font-weight: 600;">
+            You are saving ₹<span id="savingsVal">0</span> on this order!
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:0.9rem;">
+                <span>Subtotal</span> <span id="cartSub">₹0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:0.9rem;">
+                <span>GST (18%)</span> <span id="cartTax">₹0</span>
+            </div>
+            <div
+                style="display:flex; justify-content:space-between; font-weight:700; font-size:1.3rem; margin-top:10px;">
+                <span>Total</span> <span id="cartTotal">₹0</span>
+            </div>
+            <div style="margin: 15px 0;">
+                <input type="text" placeholder="Apply Promo Code (Try WOMEN50)" id="promoInput">
+            </div>
+            <button class="btn-gradient" style="width:100%"
+                onclick="alert('Checkout Flow same as V3 - proceeding!')">Proceed to Buy</button>
+        </div>
+    </div>
+
+    <div id="toastCon"
+        style="position:fixed; top:100px; right:20px; display:flex; flex-direction:column; gap:10px; z-index:9000;">
+    </div>
+
+    <script>
+        // --- DATA ---
+        const products = [
+            // WOMEN'S CELEBRITY & FASHION
+            { id: 1, name: "Deepika's Silk Saree", price: 8999, old: 14999, brand: "Sabyasachi x DM", celeb: "Deepika Padukone", cat: "Ethnic Wear", gender: "Women", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80" },
+            { id: 2, name: "Alia's Summer Maxi", price: 1799, old: 3299, brand: "Forever New", celeb: "Alia Bhatt", cat: "Fashion", gender: "Women", img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&q=80" },
+            { id: 3, name: "PC's Power Blazer", price: 4999, old: 8999, brand: "Zara", celeb: "Priyanka Chopra", cat: "Formals", gender: "Women", img: "https://images.unsplash.com/photo-1548624149-f9b1859aa2d0?auto=format&fit=crop&q=80" },
+            { id: 4, name: "Katrina's Bridal Lehenga", price: 12999, old: 24999, brand: "Kay Beauty", celeb: "Katrina Kaif", cat: "Ethnic Wear", gender: "Women", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80" },
+
+            // WOMEN'S BEAUTY
+            { id: 5, name: "Lakme Absolute Red", price: 799, old: 1499, brand: "Lakme", cat: "Beauty", gender: "Women", img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&q=80" },
+            { id: 6, name: "Maybelline Fit Me", price: 549, old: 899, brand: "Maybelline", cat: "Beauty", gender: "Women", img: "https://images.unsplash.com/photo-1631730486784-5456119f69ae?auto=format&fit=crop&q=80" },
+
+            // MEN'S CELEBRITY & FASHION
+            { id: 7, name: "Wrogn Navy Hoodie", price: 1999, old: 3499, brand: "Wrogn", celeb: "Virat Kohli", cat: "Fashion", gender: "Men", img: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&q=80" },
+            { id: 8, name: "SRK Formal Suit", price: 8999, old: 15999, brand: "Raymond", celeb: "Shah Rukh Khan", cat: "Formals", gender: "Men", img: "https://images.unsplash.com/photo-1594938298603-c8148c47e356?auto=format&fit=crop&q=80" },
+
+            // TECH (Unisex)
+            { id: 9, name: "Apple iPad Air", price: 54900, old: 59900, brand: "Apple", cat: "Tech", gender: "Unisex", img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&q=80" },
+            { id: 10, name: "OnePlus Nord Buds", price: 2999, old: 3999, brand: "OnePlus", cat: "Tech", gender: "Unisex", img: "https://images.unsplash.com/photo-1628116904246-34a65492d54d?auto=format&fit=crop&q=80" },
+
+            // MORE WOMEN'S
+            { id: 11, name: "FabIndia Cotton Kurti", price: 1499, old: 2499, brand: "FabIndia", cat: "Ethnic Wear", gender: "Women", img: "https://images.unsplash.com/photo-1583391733958-e026ec15440d?auto=format&fit=crop&q=80" },
+            { id: 12, name: "Caprese Tote Bag", price: 1499, old: 2999, brand: "Caprese", cat: "Accessories", gender: "Women", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80" }
+        ];
+
+        let cart = [];
+        let state = {
+            context: 'Women', // Men, Women, All
+            cats: new Set(),
+            celebs: new Set(),
+            brands: new Set(),
+            maxPrice: 50000
+        };
+
+        const heroContent = {
+            'Women': `
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1618932260643-e84e8c98555e?auto=format&fit=crop&q=80')">
+                <div class="container hero-text">
+                    <span class="tag tag-celeb" style="margin-bottom:10px; display:inline-block;">✨ Deepika's Collection</span>
+                    <h1>Ethnic <br>Fusion</h1>
+                    <p>Celebrity approved styles for the festive season.</p>
+                    <button class="btn-gradient">Shop Deepika's Look</button>
+                </div>
+            </div>
+        `,
+            'Men': `
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&q=80')">
+                <div class="container hero-text">
+                    <span class="tag tag-celeb" style="margin-bottom:10px; display:inline-block;">🏏 Virat x Wrogn</span>
+                    <h1>Performance <br>Meets Style</h1>
+                    <p>New Athleisure drops for active lifestyles.</p>
+                    <button class="btn-gradient">Shop Virat's Collection</button>
+                </div>
+            </div>
+        `
+        };
+
+        window.onload = () => {
+            setContext('Women');
+            renderProducts();
+        };
+
+        // --- LOGIC ---
+        function setContext(ctx) {
+            state.context = ctx;
+
+            // Update Colors
+            const root = document.documentElement;
+            if (ctx === 'Women') {
+                root.style.setProperty('--current-primary', 'var(--primary-women)');
+                document.getElementById('heroSec').innerHTML = heroContent['Women'];
+            } else {
+                root.style.setProperty('--current-primary', 'var(--primary)');
+                document.getElementById('heroSec').innerHTML = heroContent['Men'];
+            }
+
+            document.getElementById('currContext').innerText = ctx + "'s Fashion";
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+
+            const result = products.filter(p => {
+                // Gender Logic: If context is Women, show Women+Unisex. If Men, Men+Unisex.
+                let genderOk = true;
+                if (state.context !== 'All') {
+                    genderOk = (p.gender === state.context || p.gender === 'Unisex');
+                }
+
+                const catOk = state.cats.size === 0 || state.cats.has(p.cat);
+                const celebOk = state.celebs.size === 0 || state.celebs.has(p.celeb);
+                const brandOk = state.brands.size === 0 || state.brands.has(p.brand);
+                const priceOk = p.price <= state.maxPrice;
+
+                return genderOk && catOk && celebOk && brandOk && priceOk;
+            });
+
+            document.getElementById('prodCount').innerText = result.length;
+
+            result.forEach(p => {
+                const el = document.createElement('div');
+                el.className = 'product-card';
+
+                let badges = '';
+                if (p.celeb) badges += `<span class="tag tag-celeb">✨ ${p.celeb}</span>`;
+                else if ((p.old - p.price) / p.old >= 0.5) badges += `<span class="tag tag-offer">50% OFF</span>`;
+
+                // Try at home logic for women's fashion
+                if (p.gender === 'Women' && (p.cat === 'Ethnic Wear' || p.cat === 'Fashion')) {
+                    badges += `<span class="tag tag-try" style="margin-top:2px;">Try At Home</span>`;
+                }
+
+                el.innerHTML = `
+                <div class="card-img-wrap" onclick="addToCart(${p.id}, event)">
+                    <img src="${p.img}" class="product-img" id="img-${p.id}">
+                    <div class="badge-pos">${badges}</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-brand">${p.brand}</div>
+                    <div class="card-title">${p.name}</div>
+                    <div class="card-rating"><i class="fa-solid fa-star"></i> 4.5 (${Math.floor(Math.random() * 20)}K)</div>
+                    <div class="card-price-row">
+                        <span class="curr-price">₹${p.price.toLocaleString('en-IN')}</span>
+                        <span class="old-price">₹${p.old.toLocaleString('en-IN')}</span>
+                        <span style="font-size:0.75rem; color:var(--success)">${Math.round((p.old - p.price) / p.old * 100)}% OFF</span>
+                    </div>
+                    <button class="btn-add-cart" onclick="addToCart(${p.id}, event)"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            `;
+                grid.appendChild(el);
+            });
+        }
+
+        // --- FILTERS ---
+        function toggleFilter(type, val) {
+            let set;
+            if (type === 'cat') set = state.cats;
+            if (type === 'celeb') set = state.celebs;
+            if (type === 'brand') set = state.brands;
+
+            if (set.has(val)) set.delete(val); else set.add(val);
+            renderProducts();
+        }
+
+        function filterBy(type, val, ctx) {
+            // Reset and Apply
+            state.cats.clear(); state.celebs.clear(); state.brands.clear();
+            if (ctx) setContext(ctx);
+            toggleFilter(type, val);
+            window.scrollTo({ top: 600, behavior: 'smooth' });
+        }
+
+        function updatePrice(v) {
+            state.maxPrice = v;
+            document.getElementById('priceVal').innerText = v;
+            renderProducts();
+        }
+
+        // --- CART & ANIMATION ---
+        function addToCart(id, e) {
+            const p = products.find(x => x.id === id);
+            const ex = cart.find(x => x.id === id);
+            if (ex) ex.qty++; else cart.push({ ...p, qty: 1 });
+            updateCart();
+
+            if (e) {
+                // Fly Animation
+                const img = document.getElementById(`img-${id}`);
+                const btn = document.getElementById('cartBtn');
+                flyImg(img, btn);
+
+                // Gender Specific Particles
+                const shape = (p.gender === 'Women') ? '❤️' : '⭐';
+                spawnParticles(e.clientX, e.clientY, shape);
+            }
+
+            showToast(`Added ${p.name}`);
+        }
+
+        function flyImg(img, dest) {
+            const c = img.cloneNode();
+            const r1 = img.getBoundingClientRect();
+            const r2 = dest.getBoundingClientRect();
+
+            c.style.position = 'fixed';
+            c.style.left = r1.left + 'px'; c.style.top = r1.top + 'px';
+            c.style.width = r1.width + 'px'; c.style.height = r1.height + 'px';
+            c.style.borderRadius = '50%'; c.style.zIndex = 9999;
+            c.style.transition = 'all 0.8s cubic-bezier(0.5,0,0,1)';
+
+            document.body.appendChild(c);
+            setTimeout(() => {
+                c.style.left = r2.left + 'px'; c.style.top = r2.top + 'px';
+                c.style.width = '20px'; c.style.height = '20px';
+                c.style.opacity = 0;
+            }, 10);
+            setTimeout(() => c.remove(), 800);
+        }
+
+        function spawnParticles(x, y, char) {
+            for (let i = 0; i < 8; i++) {
+                const el = document.createElement('div');
+                el.className = 'particle';
+                el.innerText = char;
+                el.style.left = x + 'px'; el.style.top = y + 'px';
+                document.body.appendChild(el);
+
+                const dx = (Math.random() - 0.5) * 100;
+                const dy = (Math.random() - 0.5) * 100;
+
+                el.animate([
+                    { transform: `translate(0,0) scale(0.5)`, opacity: 1 },
+                    { transform: `translate(${dx}px, ${dy}px) scale(1.5)`, opacity: 0 }
+                ], { duration: 600 });
+
+                setTimeout(() => el.remove(), 600);
+            }
+        }
+
+        function updateCart() {
+            const count = cart.reduce((a, b) => a + b.qty, 0);
+            document.getElementById('cartCount').innerText = count;
+
+            const con = document.getElementById('cartItems');
+            con.innerHTML = '';
+            let total = 0, oldTotal = 0;
+
+            cart.forEach(i => {
+                total += i.price * i.qty;
+                oldTotal += i.old * i.qty;
+                con.innerHTML += `
+                <div style="display:flex; gap:10px; margin-bottom:15px; animation:fadeIn 0.3s">
+                    <img src="${i.img}" style="width:60px; height:60px; border-radius:8px; object-fit:cover">
+                    <div>
+                        <div style="font-weight:600; font-size:0.9rem">${i.name}</div>
+                        <div style="color:#666; font-size:0.8rem">Size: M • ${i.gender}</div>
+                        <div style="font-weight:700">₹${i.price.toLocaleString('en-IN')}</div>
+                    </div>
+                </div>
+            `;
+            });
+
+            const tax = Math.round(total * 0.18);
+            document.getElementById('cartSub').innerText = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('cartTax').innerText = '₹' + tax.toLocaleString('en-IN');
+            document.getElementById('cartTotal').innerText = '₹' + (total + tax).toLocaleString('en-IN');
+            document.getElementById('savingsVal').innerText = (oldTotal - total).toLocaleString('en-IN');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('open');
+            document.getElementById('drawerOverlay').classList.toggle('open');
+        }
+
+        function switchView(v) {
+            document.querySelectorAll('.view-section').forEach(e => e.classList.remove('active'));
+            document.getElementById(`view-${v}`).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showToast(m) {
+            const d = document.createElement('div');
+            d.style.background = 'white'; d.style.padding = '10px 20px';
+            d.style.borderRadius = '50px'; d.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
+            d.innerHTML = `✅ ${m}`;
+            document.getElementById('toastCon').appendChild(d);
+            setTimeout(() => d.remove(), 3000);
+        }
+
+    </script>
+</body>
+
+</html>
